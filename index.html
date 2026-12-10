@@ -88,7 +88,7 @@
 @font-face { font-family: "Stack Sans Text Fallback"; src: local("Arial"), local("ArialMT"), local("Helvetica"); font-weight: 100 549; size-adjust: 109.5%; ascent-override: 91.3%; descent-override: 27.4%; line-gap-override: 0%; }
 @font-face { font-family: "Stack Sans Text Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"), local("Helvetica Bold"); font-weight: 550 799; size-adjust: 100.6%; ascent-override: 99.4%; descent-override: 29.8%; line-gap-override: 0%; }
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
+html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
 body { margin: 0; background: var(--color-1); color: var(--color-2); font-family: var(--font-2); font-size: 16px; line-height: 1.6; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
 h1, h2, h3, h4, p, ul, ol, figure, blockquote, dl, dd { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
@@ -154,7 +154,7 @@ select.m-field { appearance: none; background-image: linear-gradient(45deg, tran
 
 .m-frame { position: relative; display: block; overflow: hidden; border-radius: var(--radius-2); background: var(--color-3); }
 .m-frame > img { width: 100%; height: 100%; object-fit: cover; }
-.m-reeds { --pane: 50; position: absolute; inset: 0; pointer-events: none; backdrop-filter: blur(9px) saturate(1.15) brightness(1.03); background-image: linear-gradient(90deg, color-mix(in oklab, var(--color-1) 26%, transparent) 0, transparent 30%, color-mix(in oklab, var(--color-2) 18%, transparent) 92%, color-mix(in oklab, var(--color-1) 12%, transparent) 100%); background-size: clamp(22px, 3.4vw, 46px) 100%; mask-image: linear-gradient(90deg, var(--color-2) calc(var(--pane) * 1%), transparent calc(var(--pane) * 1%)); }
+.m-reeds { --pane: 50; position: absolute; inset: 0; pointer-events: none;  background-image: linear-gradient(90deg, color-mix(in oklab, var(--color-1) 26%, transparent) 0, transparent 30%, color-mix(in oklab, var(--color-2) 18%, transparent) 92%, color-mix(in oklab, var(--color-1) 12%, transparent) 100%); background-size: clamp(22px, 3.4vw, 46px) 100%; mask-image: linear-gradient(90deg, var(--color-2) calc(var(--pane) * 1%), transparent calc(var(--pane) * 1%)); }
 }
 </style>
 <style data-8b-part="layout">
@@ -651,7 +651,7 @@ select.m-field { appearance: none; background-image: linear-gradient(45deg, tran
 @keyframes care-entry { 0% { opacity: .3; } 100% { opacity: 1; } }
 }
 </style>
-<style data-8b-part="scene:stories">
+<style data-8b-part="scene:stories" media="not all">
 @layer scenes {
 [data-8b-live] #stories::after { content: ""; display: block; height: var(--stories-room, 0px); }
 [data-8b-live] #stories .st-stage { position: sticky; top: var(--stories-top, 0px); }
@@ -1316,7 +1316,7 @@ window.motionReady = (document.fonts?.ready ?? Promise.resolve()).then(() => new
 })();
 (() => {
 const kit = window.motionKit;
-if (!kit.live || !matchMedia('(pointer: fine)').matches) return;
+return; // native scrolling: the smoothed wheel felt laggy
 let target = scrollY, current = scrollY, last = 0, running = false, paused = false;
 const inner = (node, dy) => {
 for (; node && node !== document.body && node !== document.documentElement; node = node.parentElement) {
@@ -1616,7 +1616,7 @@ motionKit.scene('care', () => {
 });
 </script>
 <script data-8b-part="scene-script:stories">
-motionKit.scene('stories', () => {
+motionKit.scene('stories', () => { return;
   const section = document.getElementById('stories');
   const stage = section.querySelector('.st-stage');
   const viewport = section.querySelector('.st-viewport');
