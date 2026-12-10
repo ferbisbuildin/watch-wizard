@@ -632,6 +632,58 @@ select.m-field { appearance: none; background-image: linear-gradient(45deg, tran
 <script data-8b-part="motion-gate">
 if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
 </script>
+<style data-8b-part="section:opening-hero">
+:root { --hx-ease: cubic-bezier(.65,0,.35,1); --hx-out: cubic-bezier(.16,1,.3,1); }
+.hx { position: relative; height: 100vh; min-height: 680px; overflow: hidden; background: var(--color-12); isolation: isolate; }
+.hx-stack, .hx-slide { position: absolute; inset: 0; }
+.hx-stack { will-change: transform; }
+.hx-slide { z-index: 1; opacity: 0; overflow: hidden; }
+.hx-slide.is-live { opacity: 1; z-index: 2; }
+.hx-slide.is-in { opacity: 1; z-index: 3; }
+.hx-photo { position: absolute; inset: -3%; background-size: cover; transform: scale(1.04); will-change: transform; }
+.hx-tint { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,22,48,.5) 0%, rgba(18,22,48,.12) 26%, transparent 46%); }
+.hx-title { position: absolute; left: 2.6vw; top: calc(74px + 3.2vh); margin: 0; font-family: var(--font-1); font-weight: 700; font-size: 8.25vw; line-height: .9; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; }
+.hx-title--two { left: 7vw; top: calc(74px + 5vh); font-size: 9.6vw; line-height: .95; }
+.hx-line { display: block; }
+.hx-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .04em; }
+.hx-w > span { display: inline-block; background: linear-gradient(180deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.86) 36%, rgba(255,255,255,.16) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; transform: translateY(105%); transition: transform 1.15s var(--hx-out); }
+.hx.is-ready .hx-w > span { transform: none; }
+.hx-mist { position: absolute; top: 0; bottom: 0; width: 34vw; z-index: 4; pointer-events: none; opacity: 0; background: radial-gradient(50% 60% at 50% 50%, rgba(255,236,226,.75), transparent 70%); filter: blur(10px); }
+.hx-clouds { position: absolute; left: -4%; right: -4%; bottom: -6%; height: 48%; z-index: 7; opacity: .6; pointer-events: none; transform-origin: 50% 100%; will-change: transform; }
+.hx-clouds i, .hx-cloud-top i { position: absolute; inset: 0; background-size: cover; background-position: center bottom; mix-blend-mode: screen; -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 60%); mask-image: linear-gradient(180deg, transparent 0%, #000 60%); }
+.hx-c1 { animation: hx-drift1 26s ease-in-out infinite alternate; }
+.hx-c2 { opacity: .5; transform: scaleX(-1); animation: hx-drift2 34s ease-in-out infinite alternate; }
+@keyframes hx-drift1 { from { transform: translateX(-2.5%); } to { transform: translateX(2.5%); } }
+@keyframes hx-drift2 { from { transform: scaleX(-1) translate(-3%, 0); } to { transform: scaleX(-1) translate(3%, -4%); } }
+.hx-cloud-top { position: absolute; left: -4%; right: -4%; top: -30%; height: 80%; z-index: 7; opacity: 0; pointer-events: none; }
+.hx-cloud-top i { transform: scaleY(-1); }
+.hx-fade { position: absolute; left: 0; right: 0; bottom: 0; height: 22%; z-index: 8; pointer-events: none; background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.35) 50%, rgba(255,255,255,.9) 85%, var(--color-1) 100%); }
+.hx-rail { position: absolute; inset: 0; z-index: 6; pointer-events: none; will-change: transform, opacity; }
+.hx-thumb { position: absolute; padding: 0; border: 3px solid rgba(255,255,255,.92); border-radius: 50%; background-size: cover; background-position: center; box-shadow: 0 10px 26px rgba(20,20,50,.28); cursor: pointer; pointer-events: auto; transform: scale(0); transition: top .9s var(--hx-ease), left .9s var(--hx-ease), width .9s var(--hx-ease), height .9s var(--hx-ease), transform .6s var(--hx-out), box-shadow .3s; }
+.hx.is-ready .hx-thumb { transform: scale(1); }
+.hx.is-ready .hx-thumb:hover { transform: scale(1.07); box-shadow: 0 16px 36px rgba(20,20,50,.4); }
+.hx-thumb.is-on::after { content: ""; position: absolute; inset: -12px; border: 1.6px solid rgba(255,255,255,.55); border-radius: 50%; }
+.hx-ring { position: absolute; border: 1.6px solid rgba(255,255,255,.5); border-radius: 50%; opacity: 0; transition: top .9s var(--hx-ease), left .9s var(--hx-ease), width .9s var(--hx-ease), height .9s var(--hx-ease), opacity 1.2s; }
+.hx.is-ready .hx-ring { opacity: 1; }
+.hx-link { position: absolute; height: 3px; margin-top: -1.5px; border-radius: 3px; background: #fff; transform-origin: 100% 50%; transition: transform .5s var(--hx-ease); }
+.hx-cap { position: absolute; display: flex; gap: 18px; align-items: center; color: #fff; transform: translateY(-50%); }
+.hx-cap__bar { flex: none; width: 3px; height: max(84px, 6.5vw); background: #fff; transform-origin: 50% 0; transition: transform .6s var(--hx-out); }
+.hx-cap__txt { clip-path: inset(0 0 0 0); transition: clip-path .9s var(--hx-out); }
+.hx-cap__h { margin: 0; font-family: var(--font-1); font-weight: 300; font-size: clamp(26px, 2.75vw, 40px); line-height: 1.1; text-shadow: 0 2px 18px rgba(0,0,0,.3); }
+.hx-cap__p { margin: 8px 0 0; max-width: 250px; font-size: clamp(12px, 1vw, 14.5px); line-height: 1.5; opacity: .88; text-shadow: 0 1px 10px rgba(0,0,0,.35); }
+.hx.is-swap .hx-link { transform: scaleX(0); }
+.hx.is-swap .hx-cap__bar, .hx:not(.is-capped) .hx-cap__bar { transform: scaleY(0); }
+.hx.is-swap .hx-cap__txt, .hx:not(.is-capped) .hx-cap__txt { clip-path: inset(0 100% 0 0); transition-duration: .3s; }
+.hx-cta { position: absolute; left: 50%; bottom: calc(20vh + 2px); z-index: 9; display: flex; align-items: center; gap: 24px; width: min(900px, calc(100% - 40px)); padding: 18px 18px 18px 28px; border-radius: 26px; background: rgba(255,255,255,.93); box-shadow: 0 18px 60px rgba(20,20,60,.16); transform: translate(-50%, 30px); opacity: 0; transition: transform 1s var(--hx-out), opacity 1s; }
+.hx.is-ready .hx-cta { transform: translate(-50%, 0); opacity: 1; }
+.hx-cta p { flex: 1; margin: 0; color: var(--color-2); font-size: clamp(15px, 1.3vw, 19px); line-height: 1.4; }
+@media (max-width: 640px) {
+  .hx-title, .hx-title--two { left: 6vw; width: 80vw; font-size: 13.5vw; white-space: normal; }
+  .hx-cap, .hx-link { display: none; }
+  .hx-cta { flex-direction: column; align-items: stretch; gap: 14px; bottom: 16vh; padding: 18px; text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .hx-c1, .hx-c2 { animation: none; } .hx * { transition-duration: .01s !important; } }
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -672,27 +724,41 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
 </header>
 <main id="main">
-<!-- opening: dark panel with the h1 as one long statement, three facts, a booking button and two photos (animation: scene:opening) -->
-<section id="opening" data-8b-section="opening">
-  
-  <div class="op-two" data-ground="dark">
-    <div class="op-dusk" aria-hidden="true">
-      <div class="op-night"><i class="blob n1"></i><i class="blob n2"></i><i class="blob n3"></i></div>
-      <div class="op-day field-day"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i></div>
+<!-- opening: cinematic hero with three slides, a misty wipe between them, drifting clouds and a rail of round thumbnails -->
+<section id="opening" data-8b-section="opening" class="hx">
+  <h1 class="sr-only">Watch Wizard — home automation, home theatre and security</h1>
+  <div class="hx-stack">
+    <div class="hx-slide is-live" data-i="0">
+      <div class="hx-photo" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005348_d02f5076-330a-4062-960b-b000a310d6e4.png&amp;w=2400&amp;q=85');background-position:center 62%"></div>
+      <div class="hx-tint"></div>
+      <h2 class="hx-title" aria-hidden="true"><span class="hx-line"><span class="hx-w"><span>LIVE</span></span> <span class="hx-w"><span>SMARTER</span></span></span></h2>
     </div>
-    <div class="op-two-in">
-      <h1 class="op-statement m-text-5"><span class="sr-only">Watch Wizard — home automation, home theatre and security. </span>Welcome to the future of home automation, home theatre and security. Technology that blends into your home — where your needs are anticipated, commands are met, and peace of mind is guaranteed.</h1>
-      <ul class="op-facts m-text">
-        <li>Havells HDL, KNX and DALI certified installs</li>
-        <li>Home theatres tuned by acoustic experts</li>
-        <li>Gates, barriers and security under one roof</li>
-      </ul>
-      <p class="op-more"><a class="m-btn-2" href="#contact"><span class="m-btn__label">Book a free site visit</span><span class="m-btn__lamp" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span></a><a class="m-link-2" href="#process">How we work</a></p>
-      <div class="op-photos">
-        <figure class="m-frame op-photo op-photo--a"><img fetchpriority="high" srcset="https://images.unsplash.com/photo-1772208392422-bb2f2609097a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTB8fGxpdmluZyUyMHJvb20lMjBhdCUyMG5pZ2h0JTIwbGFtcHxlbnwxfDB8fHwxNzkxNDY3MDE1fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=380&q=60 380w, https://images.unsplash.com/photo-1772208392422-bb2f2609097a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTB8fGxpdmluZyUyMHJvb20lMjBhdCUyMG5pZ2h0JTIwbGFtcHxlbnwxfDB8fHwxNzkxNDY3MDE1fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=480&q=60 480w" sizes="(max-width: 767px) 126px, 38vw" src="https://images.unsplash.com/photo-1772208392422-bb2f2609097a?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTB8fGxpdmluZyUyMHJvb20lMjBhdCUyMG5pZ2h0JTIwbGFtcHxlbnwxfDB8fHwxNzkxNDY3MDE1fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=480&q=60" alt="A sofa in a dark living room lit by one warm lamp" width="1600" height="1067"><span class="m-reeds" aria-hidden="true"></span></figure>
-        <figure class="m-frame op-photo op-photo--b"><img src="https://images.unsplash.com/photo-1788160223395-29b6950664ea?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8M3x8bGlnaHQlMjBzd2l0Y2glMjB3YWxsJTIwd2FybSUyMGxpZ2h0fGVufDF8MXx8fDE3OTE0NjcxNDR8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=280&q=60" alt="A dark brown wall plate with two brass toggles on a white wall" width="1200" height="1600"><span class="m-reeds" aria-hidden="true"></span></figure>
-      </div>
+    <div class="hx-slide" data-i="1">
+      <div class="hx-photo" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005347_2a7781a6-ffd1-48f1-bb19-051b67063047.png&amp;w=2400&amp;q=85');background-position:center 55%"></div>
+      <div class="hx-tint"></div>
+      <h2 class="hx-title" aria-hidden="true"><span class="hx-line"><span class="hx-w"><span>CINEMA</span></span> <span class="hx-w"><span>AT HOME</span></span></span></h2>
     </div>
+    <div class="hx-slide" data-i="2">
+      <div class="hx-photo" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005347_73725010-6ca6-46d8-a732-fc33275a02e0.png&amp;w=2400&amp;q=85');background-position:center 40%"></div>
+      <div class="hx-tint"></div>
+      <h2 class="hx-title hx-title--two" aria-hidden="true"><span class="hx-line"><span class="hx-w"><span>SECURE</span></span></span><span class="hx-line"><span class="hx-w"><span>EVERY GATE</span></span></span></h2>
+    </div>
+  </div>
+  <div class="hx-mist" aria-hidden="true"></div>
+  <div class="hx-cloud-top" aria-hidden="true"><i style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005635_6590354a-216c-40a2-9f84-93abe97dc7b1.png&amp;w=2400&amp;q=85')"></i></div>
+  <div class="hx-clouds" aria-hidden="true"><i class="hx-c2" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005635_6590354a-216c-40a2-9f84-93abe97dc7b1.png&amp;w=2400&amp;q=85')"></i><i class="hx-c1" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005635_6590354a-216c-40a2-9f84-93abe97dc7b1.png&amp;w=2400&amp;q=85')"></i></div>
+  <div class="hx-fade" aria-hidden="true"></div>
+  <div class="hx-rail">
+    <span class="hx-ring hx-ring--1" aria-hidden="true"></span><span class="hx-ring hx-ring--2" aria-hidden="true"></span>
+    <span class="hx-link" aria-hidden="true"></span>
+    <div class="hx-cap" aria-live="polite"><span class="hx-cap__bar"></span><div class="hx-cap__txt"><p class="hx-cap__h">Smart automation</p><p class="hx-cap__p">Havells HDL, KNX and Zigbee — lights, curtains, ACs and locks on one touch or your voice.</p></div></div>
+    <button class="hx-thumb" type="button" data-slide="2" aria-label="Show Gates and security" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005347_2697af01-b81b-4c9e-bb4f-7200cb1aa1e8.png&amp;w=400&amp;q=85')"></button>
+    <button class="hx-thumb" type="button" data-slide="1" aria-label="Show Home theatre" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005347_e2768ec3-714b-47bc-b03e-4fc6794d5dd9.png&amp;w=400&amp;q=85')"></button>
+    <button class="hx-thumb" type="button" data-slide="0" aria-label="Show Smart automation" style="background-image:url('https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261115_005347_c5667173-fd6e-4dcb-9547-6c4518e19388.png&amp;w=400&amp;q=85')"></button>
+  </div>
+  <div class="hx-cta">
+    <p>Home automation, home theatre and security — designed and installed by one team.</p>
+    <a class="m-btn" href="#contact"><span class="m-btn__label">Book a free site visit</span><span class="m-btn__lamp" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span></a>
   </div>
 </section>
 
@@ -1508,6 +1574,81 @@ motionKit.scene('footer', () => {
     if (progress === 1) section.querySelectorAll('[data-8b-motion]').forEach(block => block.classList.add('is-in'));
   });
 });
+</script>
+<script data-8b-part="section-script:opening-hero">
+(() => {
+  const hero = document.querySelector('.hx');
+  if (!hero) return;
+  const slides = [...hero.querySelectorAll('.hx-slide')], photos = slides.map(s => s.querySelector('.hx-photo'));
+  const thumbs = [...hero.querySelectorAll('.hx-thumb')], rings = hero.querySelectorAll('.hx-ring');
+  const link = hero.querySelector('.hx-link'), cap = hero.querySelector('.hx-cap'), mist = hero.querySelector('.hx-mist');
+  const capH = cap.querySelector('.hx-cap__h'), capP = cap.querySelector('.hx-cap__p');
+  const stack = hero.querySelector('.hx-stack'), clouds = hero.querySelector('.hx-clouds'), top = hero.querySelector('.hx-cloud-top'), rail = hero.querySelector('.hx-rail');
+  const caps = [['Smart automation', 'Havells HDL, KNX and Zigbee — lights, curtains, ACs and locks on one touch or your voice.'], ['Home theatre', 'Audio-video, acoustics and recliners — a private cinema designed for your family.'], ['Gates & security', 'Gate motors, boom barriers, smart locks and office security, installed and serviced.']];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (a, v, b) => Math.max(a, Math.min(b, v));
+  let cur = 0, busy = false, timer, liveSince = performance.now(), px = 0, py = 0;
+  const px$ = (el, o) => Object.entries(o).forEach(([k, v]) => el.style[k] = v + 'px');
+  const layout = () => {
+    const W = innerWidth, H = hero.offsetHeight, A = clamp(96, W * .113, 190), I = clamp(46, W * .054, 92), G = Math.max(8, W * .009), cx = W * .855;
+    let y = 74 + H * .085, cy = 0;
+    thumbs.forEach(t => {
+      const on = +t.dataset.slide === cur, sz = on ? A : I;
+      t.classList.toggle('is-on', on);
+      px$(t, { left: cx - sz / 2, top: y, width: sz, height: sz });
+      if (on) cy = y + sz / 2;
+      y += sz + G;
+    });
+    [A / 2 + W * .05, A / 2 + W * .108].forEach((r, i) => px$(rings[i], { left: cx - r, top: cy - r, width: r * 2, height: r * 2 }));
+    const L = Math.max(40, W * .047), lr = cx - A / 2 - W * .008;
+    px$(link, { left: lr - L, top: cy, width: L });
+    cap.style.right = (W - (lr - L - 16)) + 'px'; cap.style.top = cy + 'px';
+  };
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const mask = (el, p) => { const e = p * 135; const v = `linear-gradient(to left, #000 ${e - 35}%, rgba(0,0,0,.6) ${e - 17.5}%, transparent ${e}%)`; el.style.webkitMaskImage = el.style.maskImage = v; };
+  const go = next => {
+    if (busy || next === cur) return;
+    busy = true;
+    const out = slides[cur], inn = slides[next], po = photos[cur], pi = photos[next];
+    cur = next; hero.classList.add('is-swap'); layout();
+    inn.classList.add('is-in'); mask(inn, 0);
+    setTimeout(() => { capH.textContent = caps[next][0]; capP.textContent = caps[next][1]; hero.classList.remove('is-swap'); }, 650);
+    const D = reduced ? 1 : 1250, t0 = performance.now();
+    const step = now => {
+      const t = Math.min(1, (now - t0) / D), p = ease(t);
+      mask(inn, p);
+      pi.style.transform = `translateX(${2 * (1 - p)}%) scale(${1.12 - .08 * p})`;
+      po.style.transform = `translateX(${-2 * p}%) scale(${1.04 + .05 * p})`;
+      mist.style.opacity = Math.sin(Math.PI * t) * .6;
+      mist.style.left = `calc(${100 - (p * 135 - 17.5)}% - 17vw)`;
+      if (t < 1) return requestAnimationFrame(step);
+      out.classList.remove('is-live'); inn.classList.remove('is-in'); inn.classList.add('is-live');
+      inn.style.webkitMaskImage = inn.style.maskImage = ''; po.style.transform = '';
+      mist.style.opacity = 0; liveSince = performance.now(); busy = false;
+    };
+    requestAnimationFrame(step);
+  };
+  const auto = () => { clearInterval(timer); timer = setInterval(() => { if (!document.hidden) go((cur + 1) % slides.length); }, 5200); };
+  thumbs.forEach(t => t.addEventListener('click', () => { go(+t.dataset.slide); auto(); }));
+  const burns = now => {
+    if (!busy && !reduced) { const k = Math.min(12, (now - liveSince) / 1000) * .0035; photos[cur].style.transform = `translate(${px * .6}%, ${py * .5}%) scale(${1.04 + k})`; }
+    requestAnimationFrame(burns);
+  };
+  hero.addEventListener('pointermove', e => { px = e.clientX / innerWidth * 2 - 1; py = e.clientY / innerHeight * 2 - 1; });
+  const onScroll = () => {
+    const y = Math.min(scrollY, hero.offsetHeight), vh = innerHeight;
+    if (reduced) return;
+    stack.style.transform = `translateY(${y * .42}px)`;
+    clouds.style.transform = `translateY(${-y * .38}px) scale(${1 + .35 * y / vh})`;
+    top.style.opacity = Math.min(.5, y / (.9 * vh)); top.style.transform = `translateY(${-y * .2}px)`;
+    rail.style.transform = `translateY(${y * .2}px)`; rail.style.opacity = Math.max(0, 1 - y / (.5 * vh));
+  };
+  layout(); addEventListener('resize', layout); addEventListener('scroll', onScroll, { passive: true });
+  thumbs.forEach((t, i) => t.style.transitionDelay = `0s,0s,0s,0s,${.35 + i * .14}s,0s`);
+  setTimeout(() => { hero.classList.add('is-ready'); hero.querySelectorAll('.hx-w > span').forEach((w, i) => w.style.transitionDelay = (i % 3) * .09 + 's'); }, 250);
+  setTimeout(() => { hero.classList.add('is-capped'); thumbs.forEach(t => t.style.transitionDelay = ''); }, 1150);
+  requestAnimationFrame(burns); auto();
+})();
 </script>
 </body>
 </html>
