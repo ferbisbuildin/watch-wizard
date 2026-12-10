@@ -448,21 +448,6 @@ select.m-field { appearance: none; background-image: linear-gradient(45deg, tran
 @media (max-width: 520px) { #plans .pl-tab { padding: 0 14px; font-size: 14px; } }
 }
 </style>
-<style data-8b-part="section:stories">
-@layer sections {
-#stories { padding: clamp(80px, 10vw, 136px) 0; background: var(--color-12); color: var(--color-1); }
-#stories .st-viewport { margin-top: clamp(32px, 4vw, 48px); }
-#stories .st-track { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 232px), 1fr)); gap: 14px; }
-#stories .st-card { position: relative; aspect-ratio: 3 / 4.15; border-radius: var(--radius-2); overflow: hidden; background: var(--color-2); }
-#stories .st-card .m-frame { position: absolute; inset: 0; border-radius: 0; }
-#stories .st-card .m-reeds { --pane: 0; }
-#stories .st-band { position: absolute; left: 10px; right: 10px; bottom: 10px; z-index: 1; padding: 18px; border-radius: var(--radius-3); background: color-mix(in oklab, var(--color-12) 86%, transparent); }
-#stories .st-quote { font-size: clamp(17px, 1.45vw, 20px); line-height: 1.28; letter-spacing: -0.02em; }
-#stories .st-who { display: grid; margin-top: 14px; padding-top: 12px; border-top: 1px solid color-mix(in oklab, var(--color-1) 28%, transparent); }
-#stories .st-who strong { font-weight: 600; }
-#stories .st-who span { color: color-mix(in oklab, var(--color-1) 82%, transparent); }
-}
-</style>
 <style data-8b-part="section:faq">
 @layer sections {
 #faq { padding: clamp(80px, 10vw, 136px) 0; background: var(--color-1); }
@@ -649,16 +634,6 @@ select.m-field { appearance: none; background-image: linear-gradient(45deg, tran
 @keyframes care-fill { 0% { scale: 1 0; } 100% { scale: 1 1; } }
 @keyframes care-now { 0% { translate: 0px calc(-1 * var(--care-rail, 0px)); } 100% { translate: 0px 0px; } }
 @keyframes care-entry { 0% { opacity: .3; } 100% { opacity: 1; } }
-}
-</style>
-<style data-8b-part="scene:stories" media="not all">
-@layer scenes {
-[data-8b-live] #stories::after { content: ""; display: block; height: var(--stories-room, 0px); }
-[data-8b-live] #stories .st-stage { position: sticky; top: var(--stories-top, 0px); }
-[data-8b-live] #stories .st-viewport { overflow: clip; }
-[data-8b-live] #stories .st-track { display: flex; width: max-content; gap: 16px; }
-[data-8b-live] #stories .st-card { flex: none; width: clamp(272px, 29vw, 390px); }
-[data-8b-live] #stories .st-track::after { content: ""; flex: none; width: max(0px, calc(50vw - var(--space-1) - clamp(272px, 29vw, 390px) / 2 - 16px)); }
 }
 </style>
 <style data-8b-part="scene:contact">
@@ -1028,56 +1003,6 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
 </section>
 
-<!-- stories: dark band with five households as portrait cards on a horizontal track (animation: scene:stories) -->
-<section id="stories" data-8b-section="stories" data-ground="dark">
-  <div class="st-stage">
-    <div class="l-wrap">
-      <header class="l-head">
-        <h2 class="m-text-2" data-8b-motion="rise" data-8b-enter="90%">Living with it</h2>
-        <p class="m-text">Families and businesses, a year or more after handover.</p>
-      </header>
-    </div>
-    <div class="l-wrap st-viewport">
-      <ul class="st-track" data-8b-items=":scope > .st-card">
-        <li class="st-card">
-          <figure class="m-frame"><img src="https://images.unsplash.com/photo-1770319675762-7f7e45fcdfd6?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8d29tYW4lMjBwb3J0cmFpdCUyMGF0JTIwaG9tZSUyMHdpbmRvd3xlbnwxfDF8fHwxNzkxNDY3MDk5fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=450&q=60" alt="Hannah Bell in glasses, relaxing in a lounge chair at home" width="1067" height="1600" loading="lazy"><span class="m-reeds" aria-hidden="true"></span></figure>
-          <div class="st-band">
-            <blockquote class="st-quote m-text-5">“We set the evening scene once. Now nobody touches a switch after sunset.”</blockquote>
-            <p class="st-who m-text-7"><strong>Ananya Sharma</strong><span>Jaipur</span></p>
-          </div>
-        </li>
-        <li class="st-card">
-          <figure class="m-frame"><img src="https://images.unsplash.com/photo-1671725501835-afb7bd1f21ed?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Mnx8bWFuJTIwcG9ydHJhaXQlMjBraXRjaGVufGVufDF8MXx8fDE3OTE0NjcxMDB8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=450&q=60" alt="Marcus Odell cooking at a counter in his kitchen" width="1067" height="1600" loading="lazy"><span class="m-reeds" aria-hidden="true"></span></figure>
-          <div class="st-band">
-            <blockquote class="st-quote m-text-5">“The site visit found three things our builder had missed. The quotation never changed.”</blockquote>
-            <p class="st-who m-text-7"><strong>Rohit Mehta</strong><span>Udaipur</span></p>
-          </div>
-        </li>
-        <li class="st-card">
-          <figure class="m-frame"><img src="https://images.unsplash.com/photo-1625690988276-0a7b0cdf3d5d?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MXx8b2xkZXIlMjBjb3VwbGUlMjBwb3J0cmFpdCUyMGhvbWV8ZW58MXwxfHx8MTc5MTQ2NzEwM3ww&ixlib=rb-4.1.0&auto=format&fit=crop&w=450&q=60" alt="Pat and Ian Firth embracing outside in autumn" width="1067" height="1600" loading="lazy"><span class="m-reeds" aria-hidden="true"></span></figure>
-          <div class="st-band">
-            <blockquote class="st-quote m-text-5">“Papa wanted fewer remotes. Now there are none, and the home theatre is the best room in the house.”</blockquote>
-            <p class="st-who m-text-7"><strong>Priya and Vikram Rathore</strong><span>Jodhpur</span></p>
-          </div>
-        </li>
-        <li class="st-card">
-          <figure class="m-frame"><img src="https://images.unsplash.com/photo-1638570536868-ce6b60163800?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8OHx8d29tYW4lMjBwb3J0cmFpdCUyMGF0JTIwaG9tZSUyMHdpbmRvd3xlbnwxfDF8fHwxNzkxNDY3MDk5fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=450&q=60" alt="Sofia Varga standing by a sunny window in her flat" width="1067" height="1600" loading="lazy"><span class="m-reeds" aria-hidden="true"></span></figure>
-          <div class="st-band">
-            <blockquote class="st-quote m-text-5">“They made my rented flat smart without breaking a wall, and moved it all when I shifted.”</blockquote>
-            <p class="st-who m-text-7"><strong>Neha Agarwal</strong><span>Jaipur</span></p>
-          </div>
-        </li>
-        <li class="st-card">
-          <figure class="m-frame"><img src="https://images.unsplash.com/photo-1760776194700-eb1e5db8a702?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8bWFuJTIwcG9ydHJhaXQlMjBraXRjaGVufGVufDF8MXx8fDE3OTE0NjcxMDB8MA&ixlib=rb-4.1.0&auto=format&fit=crop&w=500&q=60" alt="Tom Reyes in a patterned jumper wrapping a parcel in his kitchen" width="1280" height="1600" loading="lazy"><span class="m-reeds" aria-hidden="true"></span></figure>
-          <div class="st-band">
-            <blockquote class="st-quote m-text-5">“Our café sound was always too loud or too soft. Now it is just right, every evening.”</blockquote>
-            <p class="st-who m-text-7"><strong>Arjun Singh</strong><span>Ajmer</span></p>
-          </div>
-        </li>
-      </ul>
-    </div>
-  </div>
-</section>
 
 <!-- faq: six questions in native <details> beside a photo and a call button -->
 <section id="faq" data-8b-section="faq">
@@ -1612,41 +1537,6 @@ motionKit.scene('care', () => {
   motionKit.measure(() => {
     motionKit.set(section, { '--care-rail': `${rail.offsetHeight}px` });
     entries.forEach(entry => motionKit.set(entry, { '--care-at': Math.min(0.96, Math.max(0, (entry.offsetTop - 8) / log.offsetHeight)) }));
-  });
-});
-</script>
-<script data-8b-part="scene-script:stories">
-motionKit.scene('stories', () => { return;
-  const section = document.getElementById('stories');
-  const stage = section.querySelector('.st-stage');
-  const viewport = section.querySelector('.st-viewport');
-  const track = section.querySelector('.st-track');
-  const cards = [...track.querySelectorAll(':scope > .st-card')].map(card => ({ card, reeds: card.querySelector('.m-reeds'), quote: card.querySelector('.st-quote'), from: 0, to: 1 }));
-  if (!cards.length) return;
-  const clamp = t => Math.min(1, Math.max(0, t));
-  let from = 0, distance = 0;
-  motionKit.measure(() => {
-    distance = Math.max(0, track.scrollWidth - viewport.clientWidth);
-    const height = stage.offsetHeight;
-    const top = height > innerHeight - 24 ? 0 : (innerHeight - height) / 2;
-    from = Math.round(motionKit.box(section).y + parseFloat(getComputedStyle(section).paddingTop) - top);
-    motionKit.set(section, { '--stories-top': `${top}px`, '--stories-room': `${distance}px` });
-    cards.forEach(c => {
-      const box = motionKit.box(c.card);
-      c.from = box.x - innerWidth * 0.92;
-      c.to = box.x + box.w / 2 - innerWidth * 0.52;
-    });
-  });
-  motionKit.track(section, 'top 100%', 'bottom 0%', () => {
-    const x = distance * clamp((scrollY - from) / (distance || 1));
-    track.style.translate = `${-x}px`;
-    cards.forEach(c => {
-      const q = clamp((x - c.from) / (c.to - c.from));
-      motionKit.set(c.reeds, { '--pane': 100 * (1 - (q < 0.5 ? 2 * q * q : 1 - 2 * (1 - q) ** 2)) });
-      const out = 1 - (1 - q) ** 3;
-      c.quote.style.translate = `0px ${36 * (1 - out)}px`;
-      c.quote.style.opacity = 0.4 + 0.6 * out;
-    });
   });
 });
 </script>
