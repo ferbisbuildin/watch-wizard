@@ -498,12 +498,14 @@ select.m-field { appearance: none; background-image: linear-gradient(45deg, tran
 #footer .ft-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding: 28px 0; border-bottom: 1px solid var(--color-6); color: var(--color-4); }
 #footer .ft-mark { display: grid; grid-template-columns: minmax(150px, 0.26fr) minmax(0, 1fr); gap: clamp(16px, 2.4vw, 32px); align-items: end; padding-top: clamp(24px, 3vw, 40px); }
 #footer .ft-photo { aspect-ratio: 4 / 3; }
+#footer .ft-logo { display: flex; align-items: center; justify-content: center; margin: 0; }
+#footer .ft-logo img { width: auto; height: 100%; max-height: 220px; object-fit: contain; }
 #footer .ft-word { container-type: inline-size; }
 #footer .ft-word .m-text-6 { display: block; white-space: nowrap; font-size: calc(100cqi / (var(--len) * 0.46)); }
 @media (max-width: 800px) {
   #footer .ft-cols { grid-template-columns: minmax(0, 1fr); }
   #footer .ft-mark { grid-template-columns: minmax(0, 1fr); }
-  #footer .ft-photo { aspect-ratio: 16 / 9; }
+  #footer .ft-photo { aspect-ratio: auto; height: 160px; justify-content: flex-start; }
 }
 }
 </style>
@@ -1136,7 +1138,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <a class="m-link" href="#opening">Back to top</a>
     </div>
     <div class="ft-mark">
-      <figure class="m-frame ft-photo" data-8b-motion="clear" data-8b-enter="82%"><img src="https://images.unsplash.com/photo-1768037320606-5ef2c239eb96?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8MTF8fHdpbmRvdyUyMHNoYWRvdyUyMGludGVyaW9yJTIwd2FsbHxlbnwxfDF8fHwxNzkxNDY3MTA1fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=570&q=60" alt="Afternoon sun through blinds striping a pink wall" width="900" height="1600" loading="lazy"><span class="m-reeds" aria-hidden="true"></span></figure>
+      <figure class="ft-photo ft-logo"><img src="logo.png" alt="Watch Wizard logo" width="529" height="895" loading="lazy"></figure>
       <p class="ft-word" data-8b-motion="rise" data-8b-enter="90%"><span class="m-text-6" style="--len:12">Watch_Wizard</span></p>
     </div>
   </div>
