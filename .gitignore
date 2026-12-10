@@ -2,3 +2,7 @@
 !index.html
 !LICENSE
 !.gitignore
+
+.vercel
+.env*
+!logo.png
