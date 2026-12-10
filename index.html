@@ -362,26 +362,20 @@ select.m-field { appearance: none; background-image: linear-gradient(45deg, tran
 <style data-8b-part="section:process">
 @layer sections {
 #process { padding: clamp(80px, 10vw, 136px) 0; background: var(--color-1); }
-#process .pr-stair { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: clamp(230px, 20vw, 290px); gap: 14px; margin-top: clamp(32px, 4vw, 52px); }
-#process .pr-cell { position: relative; grid-row: span 2; }
-#process .pr-cell:nth-child(1) { grid-column: 1; grid-row: 1 / span 2; z-index: 6; }
-#process .pr-cell:nth-child(2) { grid-column: 2; grid-row: 2 / span 2; z-index: 5; }
-#process .pr-cell:nth-child(3) { grid-column: 3; grid-row: 3 / span 2; z-index: 4; }
-#process .pr-cell:nth-child(4) { grid-column: 4; grid-row: 4 / span 2; z-index: 3; }
-#process .pr-step { display: grid; grid-template-rows: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; height: 100%; }
-#process .pr-cell:nth-child(even) .pr-step__card { order: 2; }
-#process .pr-step__card { display: flex; flex-direction: column; padding: clamp(18px, 1.8vw, 26px); }
-#process .pr-step__card .m-text-3 { margin-top: auto; }
-#process .pr-step__card .m-text { margin-top: 10px; color: var(--color-4); font-size: 15px; line-height: 1.5; }
-#process .pr-step__meta { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--color-6); color: var(--color-4); }
-#process .pr-step__photo { height: 100%; }
-@media (max-width: 900px) {
-  #process .pr-stair { grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto; gap: 18px; }
-  #process .pr-cell:nth-child(n) { grid-column: 1; grid-row: auto; }
-  #process .pr-step { grid-template-rows: auto auto; gap: 10px; }
-  #process .pr-cell:nth-child(even) .pr-step__card { order: 0; }
-  #process .pr-step__card .m-text-3 { margin-top: 0; }
-  #process .pr-step__photo { height: auto; aspect-ratio: 16 / 9.5; }
+#process .pr-stair { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); margin-top: clamp(36px, 4.5vw, 60px); counter-reset: step; }
+#process .pr-cell { counter-increment: step; }
+#process .pr-step { display: flex; flex-direction: column; height: 100%; }
+#process .pr-step__photo { order: -1; aspect-ratio: 4 / 3; border-radius: var(--radius-2); overflow: hidden; }
+#process .pr-step__photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s cubic-bezier(.16,1,.3,1); }
+#process .pr-step:hover .pr-step__photo img { transform: scale(1.05); }
+#process .pr-step__card { position: relative; flex: 1; display: flex; flex-direction: column; margin-top: 22px; padding: 30px 0 0; background: none; border: 0; border-top: 1px solid var(--color-6); border-radius: 0; }
+#process .pr-step__card::before { content: ""; position: absolute; top: -6px; left: 0; width: 11px; height: 11px; border-radius: 50%; background: var(--color-5); box-shadow: 0 0 0 5px color-mix(in oklab, var(--color-5) 18%, transparent); }
+#process .pr-step__card::after { content: "0" counter(step); position: absolute; top: 14px; right: 0; font-family: var(--font-1); font-size: clamp(34px, 3.4vw, 52px); font-weight: 600; line-height: 1; color: color-mix(in oklab, var(--color-2) 10%, transparent); }
+#process .pr-step__card .m-text-3 { margin: 0; padding-right: 3.2em; }
+#process .pr-step__card .m-text { margin-top: 10px; color: var(--color-4); font-size: 15px; line-height: 1.55; }
+#process .pr-step__meta { margin-top: auto; padding-top: 18px; color: var(--color-5); font-weight: 600; }
+@media (max-width: 960px) { #process .pr-stair { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 44px; } }
+@media (max-width: 560px) { #process .pr-stair { grid-template-columns: minmax(0, 1fr); } }
 }
 }
 </style>
@@ -606,7 +600,7 @@ select.m-field { appearance: none; background-image: linear-gradient(45deg, tran
 [data-8b-live] #scenes .sc-stage { position: sticky; top: var(--scenes-top, 0px); }
 }
 </style>
-<style data-8b-part="scene:process">
+<style data-8b-part="scene:process" media="not all">
 @layer scenes {
 [data-8b-live] #process .pr-stair > .pr-cell { view-timeline: --process-cell block; view-timeline-inset: 0; }
 [data-8b-live] #process .pr-stair > .pr-cell + .pr-cell > .pr-step { animation-name: process-step; animation-timeline: --process-cell; animation-range: cover 4vh cover 50vh; animation-timing-function: cubic-bezier(0.3333, 1, 0.6667, 1); animation-fill-mode: both; }
@@ -643,7 +637,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
 .hx-photo { position: absolute; inset: -3%; background-size: cover; transform: scale(1.04); will-change: transform; }
 .hx-tint { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18,22,48,.5) 0%, rgba(18,22,48,.12) 26%, transparent 46%); }
 .hx-title { position: absolute; left: 2.6vw; top: calc(74px + 3.2vh); margin: 0; font-family: var(--font-1); font-weight: 700; font-size: 8.25vw; line-height: .9; letter-spacing: -.01em; text-transform: uppercase; white-space: nowrap; }
-.hx-title--two { left: 7vw; top: calc(74px + 5vh); font-size: 9.6vw; line-height: .95; }
+.hx-title--two { left: 4vw; top: calc(74px + 4vh); font-size: 6.6vw; line-height: .95; }
 .hx-line { display: block; }
 .hx-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .04em; }
 .hx-w > span { display: inline-block; background: linear-gradient(180deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.86) 36%, rgba(255,255,255,.16) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; transform: translateY(105%); transition: transform 1.15s var(--hx-out); }
@@ -729,19 +723,19 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   <h1 class="sr-only">Watch Wizard — home automation, home theatre and security</h1>
   <div class="hx-stack">
     <div class="hx-slide is-live" data-i="0">
-      <div class="hx-photo" style="background-image:url('https://images.unsplash.com/photo-1748063578185-3d68121b11ff?auto=format&amp;fit=crop&amp;w=2400&amp;q=80');background-position:center 62%"></div>
+      <div class="hx-photo" style="background-image:url('https://images.unsplash.com/photo-1739083168122-f1f59db99e78?auto=format&amp;fit=crop&amp;w=2400&amp;q=80');background-position:center 62%"></div>
       <div class="hx-tint"></div>
       <h2 class="hx-title" aria-hidden="true"><span class="hx-line"><span class="hx-w"><span>LIVE</span></span> <span class="hx-w"><span>SMARTER</span></span></span></h2>
     </div>
     <div class="hx-slide" data-i="1">
-      <div class="hx-photo" style="background-image:url('https://images.unsplash.com/photo-1772208392422-bb2f2609097a?auto=format&amp;fit=crop&amp;w=2400&amp;q=80');background-position:center 55%"></div>
+      <div class="hx-photo" style="background-image:url('https://images.unsplash.com/photo-1710131459450-7c384b8be18f?auto=format&amp;fit=crop&amp;w=2400&amp;q=80');background-position:center 55%"></div>
       <div class="hx-tint"></div>
       <h2 class="hx-title" aria-hidden="true"><span class="hx-line"><span class="hx-w"><span>CINEMA</span></span> <span class="hx-w"><span>AT HOME</span></span></span></h2>
     </div>
     <div class="hx-slide" data-i="2">
-      <div class="hx-photo" style="background-image:url('https://images.unsplash.com/photo-1765612897070-9953f9097314?auto=format&amp;fit=crop&amp;w=2400&amp;q=80');background-position:center 70%"></div>
+      <div class="hx-photo" style="background-image:url('https://images.unsplash.com/photo-1645005049035-c35644b627ba?auto=format&amp;fit=crop&amp;w=2400&amp;q=80');background-position:center 60%"></div>
       <div class="hx-tint"></div>
-      <h2 class="hx-title hx-title--two" aria-hidden="true"><span class="hx-line"><span class="hx-w"><span>SECURE</span></span></span><span class="hx-line"><span class="hx-w"><span>EVERY DOOR</span></span></span></h2>
+      <h2 class="hx-title hx-title--two" aria-hidden="true"><span class="hx-line"><span class="hx-w"><span>SECURE</span></span></span><span class="hx-line"><span class="hx-w"><span>EVERY GATE</span></span></span></h2>
     </div>
   </div>
   <div class="hx-mist" aria-hidden="true"></div>
@@ -752,9 +746,9 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
     <span class="hx-ring hx-ring--1" aria-hidden="true"></span><span class="hx-ring hx-ring--2" aria-hidden="true"></span>
     <span class="hx-link" aria-hidden="true"></span>
     <div class="hx-cap" aria-live="polite"><span class="hx-cap__bar"></span><div class="hx-cap__txt"><p class="hx-cap__h">Smart automation</p><p class="hx-cap__p">Havells HDL, KNX and Zigbee — lights, curtains, ACs and locks on one touch or your voice.</p></div></div>
-    <button class="hx-thumb" type="button" data-slide="2" aria-label="Show Security and access" style="background-image:url('https://images.unsplash.com/photo-1697382608786-bcf4c113b86e?auto=format&amp;fit=crop&amp;w=400&amp;q=80')"></button>
-    <button class="hx-thumb" type="button" data-slide="1" aria-label="Show Home theatre" style="background-image:url('https://images.unsplash.com/photo-1613136127040-0637229488fe?auto=format&amp;fit=crop&amp;w=400&amp;q=80')"></button>
-    <button class="hx-thumb" type="button" data-slide="0" aria-label="Show Smart automation" style="background-image:url('https://images.unsplash.com/photo-1774437290569-4c7061cae2c9?auto=format&amp;fit=crop&amp;w=400&amp;q=80')"></button>
+    <button class="hx-thumb" type="button" data-slide="2" aria-label="Show Gates and security" style="background-image:url('https://images.unsplash.com/photo-1588362951121-3ee319b018b2?auto=format&amp;fit=crop&amp;w=400&amp;q=80')"></button>
+    <button class="hx-thumb" type="button" data-slide="1" aria-label="Show Home theatre" style="background-image:url('https://images.unsplash.com/photo-1774301266018-57c0b190ed43?auto=format&amp;fit=crop&amp;w=400&amp;q=80')"></button>
+    <button class="hx-thumb" type="button" data-slide="0" aria-label="Show Smart automation" style="background-image:url('https://images.unsplash.com/photo-1707733260992-73ff6dbed163?auto=format&amp;fit=crop&amp;w=400&amp;q=80')"></button>
   </div>
   <div class="hx-cta">
     <p>Home automation, home theatre and security — designed and installed by one team.</p>
@@ -1584,7 +1578,7 @@ motionKit.scene('footer', () => {
   const link = hero.querySelector('.hx-link'), cap = hero.querySelector('.hx-cap'), mist = hero.querySelector('.hx-mist');
   const capH = cap.querySelector('.hx-cap__h'), capP = cap.querySelector('.hx-cap__p');
   const stack = hero.querySelector('.hx-stack'), clouds = hero.querySelector('.hx-clouds'), top = hero.querySelector('.hx-cloud-top'), rail = hero.querySelector('.hx-rail');
-  const caps = [['Smart automation', 'Havells HDL, KNX and Zigbee — lights, curtains, ACs and locks on one touch or your voice.'], ['Home theatre', 'Audio-video, acoustics and recliners — a private cinema designed for your family.'], ['Security & access', 'Smart locks, video doors, gate motors and boom barriers — secured inside and out.']];
+  const caps = [['Smart automation', 'Havells HDL, KNX and Zigbee — lights, curtains, ACs and locks on one touch or your voice.'], ['Home theatre', 'Audio-video, acoustics and recliners — a private cinema designed for your family.'], ['Gates & security', 'Sliding and swing gate motors, boom barriers, smart locks — secured inside and out.']];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (a, v, b) => Math.max(a, Math.min(b, v));
   let cur = 0, busy = false, timer, liveSince = performance.now(), px = 0, py = 0;
