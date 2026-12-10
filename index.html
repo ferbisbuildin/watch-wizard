@@ -385,29 +385,16 @@ select.m-field { appearance: none; background-image: linear-gradient(45deg, tran
 }
 }
 </style>
-<style data-8b-part="section:care">
-@layer sections {
-#care { padding: clamp(80px, 10vw, 136px) 0; background: var(--color-3); }
-#care .care-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(36px, 6vw, 96px); align-items: start; }
-#care .care-intro > .m-text { margin-top: 22px; max-width: 44ch; color: var(--color-4); }
-#care .care-intro .m-btn { margin-top: 28px; }
-#care .care-photo { aspect-ratio: 4 / 3.3; margin-top: 40px; }
-#care .care-log { position: relative; padding-left: 40px; }
-#care .care-rail { position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: var(--color-6); }
-#care .care-rail__fill { position: absolute; inset: 0; background: var(--color-2); transform-origin: 50% 0; }
-#care .care-rail__now { position: absolute; left: -6px; top: 100%; width: 14px; height: 14px; margin-top: -7px; background: var(--color-5); }
-#care .care-entry { display: grid; grid-template-columns: 7.6rem minmax(0, 1fr); gap: 4px 22px; padding: 22px 0; border-bottom: 1px solid var(--color-6); }
-#care .care-entry:first-child { padding-top: 0; }
-#care .care-entry__when { padding-top: 7px; color: var(--color-4); }
-#care .care-entry .m-text-3 { font-size: clamp(20px, 1.8vw, 23px); }
-#care .care-entry .m-text { margin-top: 6px; color: var(--color-4); font-size: 15px; line-height: 1.55; }
-@media (max-width: 900px) {
-  #care .care-grid { grid-template-columns: minmax(0, 1fr); }
-  #care .care-log { padding-left: 30px; }
-  #care .care-entry { grid-template-columns: minmax(0, 1fr); }
-  #care .care-entry__when { padding-top: 0; }
-}
-}
+<style data-8b-part="section:brands">
+#brands { padding: clamp(80px, 10vw, 136px) 0; background: var(--color-12); color: var(--color-1); }
+#brands .br-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: clamp(32px, 4vw, 52px); }
+#brands .br-card { position: relative; padding: clamp(20px, 2.4vw, 30px); border: 1px solid color-mix(in oklab, var(--color-1) 18%, transparent); border-radius: var(--radius-2); background: color-mix(in oklab, var(--color-1) 4%, transparent); transition: border-color .3s, background .3s; }
+#brands .br-card:hover { border-color: var(--color-5); background: color-mix(in oklab, var(--color-1) 8%, transparent); }
+#brands .br-card .m-text-3 { display: flex; align-items: center; gap: 12px; }
+#brands .br-card .m-text-3::before { content: ""; width: 10px; height: 10px; background: var(--color-5); }
+#brands .br-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+@media (max-width: 960px) { #brands .br-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { #brands .br-grid { grid-template-columns: minmax(0, 1fr); } }
 </style>
 <style data-8b-part="section:plans">
 @layer sections {
@@ -624,18 +611,6 @@ select.m-field { appearance: none; background-image: linear-gradient(45deg, tran
 @keyframes process-step { 0% { translate: var(--process-x, 0px) var(--process-y, 0px); } 100% { translate: 0px 0px; } }
 }
 </style>
-<style data-8b-part="scene:care">
-@layer scenes {
-[data-8b-live] #care .care-log { view-timeline: --care-log block; view-timeline-inset: 0; }
-[data-8b-live] #care .care-rail__fill, [data-8b-live] #care .care-rail__now { animation-timeline: --care-log; animation-range: cover 45vh cover calc(100% - 55vh); animation-timing-function: linear; animation-fill-mode: both; }
-[data-8b-live] #care .care-rail__fill { animation-name: care-fill; }
-[data-8b-live] #care .care-rail__now { animation-name: care-now; }
-[data-8b-live] #care .care-entries > .care-entry { animation-name: care-entry; animation-timeline: --care-log; animation-range: cover calc(45vh + (100% - 100vh) * var(--care-at, 0)) cover calc(45vh + (100% - 100vh) * (var(--care-at, 0) + .05)); animation-timing-function: cubic-bezier(0.3333, 0.6667, 0.6667, 1); animation-fill-mode: both; }
-@keyframes care-fill { 0% { scale: 1 0; } 100% { scale: 1 1; } }
-@keyframes care-now { 0% { translate: 0px calc(-1 * var(--care-rail, 0px)); } 100% { translate: 0px 0px; } }
-@keyframes care-entry { 0% { opacity: .3; } 100% { opacity: 1; } }
-}
-</style>
 <style data-8b-part="scene:contact">
 @layer scenes {
 [data-8b-live] #contact { view-timeline: --contact-t1 block; view-timeline-inset: 0; }
@@ -683,6 +658,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
       <a href="#houses">Projects</a>
       <a href="#scenes">Scenes</a>
       <a href="#process">Process</a>
+      <a href="#brands">Brands</a>
       <a href="#plans">Packages</a>
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
@@ -901,26 +877,21 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
   </div>
 </section>
 
-<!-- care: aftercare statement with a button and photo beside a six-entry log on a rail (animation: scene:care) -->
-<section id="care" data-8b-section="care">
-  <div class="l-wrap care-grid">
-    <div class="care-intro">
-      <h2 class="m-text-5" data-8b-motion="glow" data-8b-split="words">After installation, we stay a call away.</h2>
-      <p class="m-text">Every Watch Wizard project is supported, tuned and serviced. One number, a known engineer, and quick service visits when something needs hands.</p>
-      <a class="m-btn" href="#contact"><span class="m-btn__label">Ask about service</span><span class="m-btn__lamp" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5"/></svg></span></a>
-      <figure class="m-frame care-photo" data-8b-motion="clear" data-8b-enter="82%"><img src="https://images.unsplash.com/photo-1721333090476-179985e0650c?ixid=M3w0Mzc5fDB8MXxzZWFyY2h8Nnx8cGVyc29uJTIwYWRqdXN0aW5nJTIwdGhlcm1vc3RhdHxlbnwxfDF8fHwxNzkxNDY3MTQ1fDA&ixlib=rb-4.1.0&auto=format&fit=crop&w=570&q=60" alt="Hands fitting a small white camera to a wall" width="1200" height="1600" loading="lazy"><span class="m-reeds" aria-hidden="true"></span></figure>
-    </div>
-    <div class="care-log">
-      <span class="care-rail" aria-hidden="true"><span class="care-rail__fill"></span><span class="care-rail__now"></span></span>
-      <ol class="care-entries" data-8b-items=":scope > .care-entry" data-8b-fixed="6">
-        <li class="care-entry"><p class="care-entry__when m-text-4">Day one</p><div><h3 class="m-text-3">Handover walk-through</h3><p class="m-text">Every plate, every app, every scene, until it feels obvious to everyone in the house.</p></div></li>
-        <li class="care-entry"><p class="care-entry__when m-text-4">Week two</p><div><h3 class="m-text-3">A call to tune</h3><p class="m-text">Schedules moved to the routine you actually keep, not the one you guessed at.</p></div></li>
-        <li class="care-entry"><p class="care-entry__when m-text-4">Month three</p><div><h3 class="m-text-3">Ready for the season</h3><p class="m-text">AC schedules and curtain timings shifted for summer, monsoon and winter.</p></div></li>
-        <li class="care-entry"><p class="care-entry__when m-text-4">Every night</p><div><h3 class="m-text-3">Remote health check</h3><p class="m-text">Each controller, battery and access point checked while you sleep. Most faults are fixed before you notice.</p></div></li>
-        <li class="care-entry"><p class="care-entry__when m-text-4">Year one</p><div><h3 class="m-text-3">Annual visit</h3><p class="m-text">Firmware, batteries and a fresh look at what you use and what you never touch.</p></div></li>
-        <li class="care-entry"><p class="care-entry__when m-text-4">Year ten</p><div><h3 class="m-text-3">Still on the list</h3><p class="m-text">Warranty as per brand, then an AMC plan if you want one.</p></div></li>
-      </ol>
-    </div>
+<!-- brands: dark band with six brand categories as cards -->
+<section id="brands" data-8b-section="brands" data-ground="dark">
+  <div class="l-wrap">
+    <header class="l-head">
+      <h2 class="m-text-2" data-8b-motion="rise" data-8b-enter="90%">Brands we work with</h2>
+      <p class="m-text">Trusted names in automation, access and entertainment, chosen to fit your home and budget.</p>
+    </header>
+    <ul class="br-grid" data-8b-items=":scope > .br-card">
+      <li class="br-card"><h3 class="m-text-3">Automation</h3><ul class="br-list"><li class="m-badge-2">Havells HDL</li><li class="m-badge-2">Havells Crabtree</li><li class="m-badge-2">Phlipton</li></ul></li>
+      <li class="br-card"><h3 class="m-text-3">Gate motors</h3><ul class="br-list"><li class="m-badge-2">Autozon</li><li class="m-badge-2">DEA</li><li class="m-badge-2">Smartpower</li><li class="m-badge-2">Syrotech</li></ul></li>
+      <li class="br-card"><h3 class="m-text-3">Smart locks</h3><ul class="br-list"><li class="m-badge-2">Yale</li><li class="m-badge-2">Ozone</li></ul></li>
+      <li class="br-card"><h3 class="m-text-3">Speakers</h3><ul class="br-list"><li class="m-badge-2">Bowers &amp; Wilkins</li><li class="m-badge-2">Focal</li><li class="m-badge-2">Definitive Technology</li><li class="m-badge-2">TAGA by Harmony</li><li class="m-badge-2">Episode</li><li class="m-badge-2">Klipsch</li><li class="m-badge-2">SVS</li></ul></li>
+      <li class="br-card"><h3 class="m-text-3">AV receivers</h3><ul class="br-list"><li class="m-badge-2">Denon</li><li class="m-badge-2">Marantz</li><li class="m-badge-2">Onkyo</li></ul></li>
+      <li class="br-card"><h3 class="m-text-3">Projectors</h3><ul class="br-list"><li class="m-badge-2">JVC</li><li class="m-badge-2">Epson</li><li class="m-badge-2">ViewSonic</li><li class="m-badge-2">BenQ</li><li class="m-badge-2">Optoma</li></ul></li>
+    </ul>
   </div>
 </section>
 
@@ -1084,7 +1055,7 @@ if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.support
           <li><a class="m-link" href="#houses">Recent projects</a></li>
           <li><a class="m-link" href="#scenes">Scenes</a></li>
           <li><a class="m-link" href="#process">How we work</a></li>
-          <li><a class="m-link" href="#care">Service &amp; AMC</a></li>
+          <li><a class="m-link" href="#brands">Brands</a></li>
           <li><a class="m-link" href="#plans">Packages</a></li>
         </ul>
       </div>
@@ -1526,18 +1497,6 @@ motionKit.scene('process', () => {
     const previous = cells[i - 1];
     motionKit.set(cell, { '--process-x': `${previous.offsetLeft - cell.offsetLeft}px`, '--process-y': `${previous.offsetTop - cell.offsetTop}px` });
   }));
-});
-</script>
-<script data-8b-part="scene-script:care">
-motionKit.scene('care', () => {
-  const section = document.getElementById('care');
-  const log = section.querySelector('.care-log');
-  const rail = section.querySelector('.care-rail');
-  const entries = [...log.querySelectorAll('.care-entry')];
-  motionKit.measure(() => {
-    motionKit.set(section, { '--care-rail': `${rail.offsetHeight}px` });
-    entries.forEach(entry => motionKit.set(entry, { '--care-at': Math.min(0.96, Math.max(0, (entry.offsetTop - 8) / log.offsetHeight)) }));
-  });
 });
 </script>
 <script data-8b-part="scene-script:footer">
